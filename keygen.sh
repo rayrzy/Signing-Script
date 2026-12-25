@@ -3,9 +3,8 @@
 # Keys are written straight to the destination directory
 destination_dir="vendor/private/keys"
 
-# Default subject (privacy-friendly)
-# No real location/email, safe for public release
-default_subject="/C=ID/ST=Unknown/L=Unknown/O=PrivateBuild/OU=ROMDev/CN=CustomROM/emailAddress=noreply@example.invalid"
+# Fixed certificate subject: no personal name, city or email
+subject="/C=ID/ST=Unknown/L=Unknown/O=Android/OU=Android/CN=Android/emailAddress=noreply@example.invalid"
 
 # List of key types
 key_types=(
@@ -34,25 +33,6 @@ else
     if [ ! -x ./development/tools/make_key ]; then
         echo "Error: make_key tool not found or not executable at ./development/tools/make_key"
         exit 1
-    fi
-
-    # Ask the user if they want to use the default subject line
-    read -r -p "Use default privacy-friendly subject line? '$default_subject' (y/n): " use_default
-
-    if [ "$use_default" = "y" ]; then
-        subject="$default_subject"
-    else
-        echo "Enter your subject details (avoid using personal info!):"
-        read -r -p "Country Shortform (C): " C
-        read -r -p "State/Province (ST): " ST
-        read -r -p "Location/City (L): " L
-        read -r -p "Organization (O): " O
-        read -r -p "Organizational Unit (OU): " OU
-        read -r -p "Common Name (CN): " CN
-        # Email is forced to a safe placeholder
-        emailAddress="noreply@example.invalid"
-
-        subject="/C=$C/ST=$ST/L=$L/O=$O/OU=$OU/CN=$CN/emailAddress=$emailAddress"
     fi
 
     mkdir -p "$destination_dir"
