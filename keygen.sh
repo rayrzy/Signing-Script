@@ -3,8 +3,8 @@
 # Keys are written straight to the destination directory
 destination_dir="vendor/private/keys"
 
-# Fixed certificate subject: no personal name, city or email
-subject="/C=ID/ST=Unknown/L=Unknown/O=Android/OU=Android/CN=Android/emailAddress=noreply@example.invalid"
+# Fixed certificate subject (fictional identity)
+subject="/C=SG/ST=Singapore/L=Singapore/O=Velora Project/OU=Android Development/CN=Velora Release/emailAddress=release@velora.example"
 
 # List of key types
 key_types=(
